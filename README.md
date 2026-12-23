@@ -3,7 +3,7 @@
 An accurate muscle map for fitness and health apps: the front and back of a real 3D human body as SVG, with every muscle its own shape.
 For React, React Native (Expo), plain HTML, or an SVG string on your server.
 
-![Muscle maps of a bench press and a deadlift, front and back](https://humanome.co/muscle-map/flat.jpg)
+![Muscle maps of a bench press and a deadlift, front and back](https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/flat.jpg)
 
 - **Real anatomy.** Every shape is the outline of that muscle on the 3D body of the Z-Anatomy atlas. Nothing is drawn by hand.
 - **Fifty muscles by name**, from `rear-deltoid` to `soleus`, in 24 groups such as `chest`, `quadriceps` and `calves`.
@@ -148,7 +148,7 @@ const data = [{ slug: "chest", intensity: 1, side: "left" }, { slug: "biceps", i
 
 ## The kit: realistic, deep, 3D
 
-![Realistic muscle maps with the working muscles in red](https://humanome.co/muscle-map/muscle-map.jpg)
+![Realistic muscle maps with the working muscles in red](https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/muscle-map.jpg)
 
 [The muscle map kit](https://humanome.co/muscle-map#kit) adds what lies beyond the flat map, under the same names: realistic shading, the
 deep muscles (rotator cuff, hip flexors, deep core), areas of the skin for a pain chart, the body in 3D for three.js, a SwiftUI view, and
