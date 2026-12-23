@@ -1,0 +1,144 @@
+# muscle-map
+
+An accurate muscle map for fitness and health apps: the front and back of a real 3D human body as SVG, with every muscle its own shape.
+For React, React Native (Expo), plain HTML, or an SVG string on your server.
+
+![Muscle maps of a bench press and a deadlift, front and back](https://humanome.co/muscle-map/flat.jpg)
+
+- **Real anatomy.** Every shape is the outline of that muscle on the 3D body of the Z-Anatomy atlas. Nothing is drawn by hand.
+- **Fifty muscles by name**, from `rear-deltoid` to `soleus`, in 24 groups such as `chest`, `quadriceps` and `calves`.
+- **Knows the names your data uses**: `quads`, `lats`, `middle back`, `Pectoralis major`, `gluteal`.
+- **Any strength, any color, left and right apart.** Give it sets a week, a percentage or your own colors.
+- **Every muscle can be pressed**, with the mouse, a finger or the keyboard.
+- **No dependencies**, no fonts, no pictures to host. TypeScript types included.
+
+[Try it in the browser](https://humanome.co/muscle-map): press muscles and copy the code that draws them.
+
+## Install
+
+```sh
+npm install muscle-map
+```
+
+For React Native or Expo, add react-native-svg:
+
+```sh
+npx expo install muscle-map react-native-svg
+```
+
+## React
+
+```jsx
+import { front, back } from "muscle-map";
+import { MuscleMap } from "muscle-map/react";
+
+const worked = { chest: 1, triceps: 0.6, "front-deltoid": 0.6 };
+
+<MuscleMap map={front} highlight={worked} onSelect={(muscle) => console.log(muscle.name, muscle.side)} />
+<MuscleMap map={back} highlight={worked} />
+```
+
+It fills the width you give it. It renders on the server too.
+
+## React Native and Expo
+
+```jsx
+import { front } from "muscle-map";
+import { MuscleMap } from "muscle-map/react-native";
+
+<MuscleMap map={front} width={220} highlight={{ quads: 1, calves: 0.4 }} onSelect={(muscle) => open(muscle.id)} />
+```
+
+## HTML
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/muscle-map@1"></script>
+
+<muscle-map view="back" highlight="lats, biceps:0.6" pressable></muscle-map>
+<script>
+  document.querySelector("muscle-map").addEventListener("muscle-select", (e) => console.log(e.detail.name));
+</script>
+```
+
+With a bundler: `import "muscle-map/element"`.
+
+## An SVG string
+
+For a server, an email picture or a PDF:
+
+```js
+import { back, muscleMapSvg } from "muscle-map";
+
+const svg = muscleMapSvg(back, { highlight: { hamstrings: 1, glutes: 0.8 }, width: 400 });
+```
+
+## Coloring
+
+```jsx
+// Sets a week: 20 gets the full color.
+<MuscleMap map={front} highlight={{ chest: 12, biceps: 8, quads: 20 }} max={20} />
+
+// One side.
+<MuscleMap map={back} highlight={{ calves: { left: 1 } }} />
+
+// Your own scale, or a color for one muscle.
+<MuscleMap map={front} highlight={{ abs: 0.5, obliques: "#7c3aed" }} colors={["#dbeafe", "#1d4ed8"]} />
+```
+
+| Option | What it does |
+| --- | --- |
+| `highlight` | Muscles or groups with a number, a color, or `{ left, right }` |
+| `max` | The number that gets the full color. 1 unless you say otherwise |
+| `colors` | From the lightest to the full color, two or more hex colors |
+| `base`, `body` | A muscle at rest, and the body around the muscles |
+| `line`, `lineWidth` | The line between two muscles |
+| `onSelect` | Called with `{ id, name, side }` of the muscle that was pressed |
+| `label` | What a screen reader says for the whole picture |
+
+A muscle named by itself wins over its group, and in two groups at once the stronger one shows. Left and right are the body's own.
+
+## Names
+
+`find("lats")` gives the muscles a name stands for, `groups()` every group with its muscles, and `regionName("rear-deltoid")` the name to
+show. The names used by free-exercise-db, ExerciseDB, wger and react-native-body-highlighter are known.
+[Every muscle and its name](https://humanome.co/muscle-map#names).
+
+## Coming from react-native-body-highlighter
+
+```jsx
+import { fromBodyHighlighter } from "muscle-map";
+
+const data = [{ slug: "chest", intensity: 1, side: "left" }, { slug: "biceps", intensity: 2 }];
+
+<MuscleMap map={front} highlight={fromBodyHighlighter(data)} />
+```
+
+## The kit: realistic, deep, 3D
+
+![Realistic muscle maps with the working muscles in red](https://humanome.co/muscle-map/muscle-map.jpg)
+
+[The muscle map kit](https://humanome.co/muscle-map#kit) adds what lies beyond the flat map, under the same names: realistic shading, the
+deep muscles (rotator cuff, hip flexors, deep core), areas of the skin for a pain chart, the body in 3D for three.js, a SwiftUI view, and
+SVG files for Figma, Flutter and Android. One payment for all the apps you make.
+
+```jsx
+<MuscleMap map={front} highlight={worked} relief="/relief/front-muscles.png" />
+```
+
+## Good to know
+
+- It is one adult male body. There is no female version.
+- Two flat tendons, over the abs and over the lower back, are left out so that the muscles under them can be seen.
+- Which muscles an exercise works is for your app to say. This package draws them.
+
+## License
+
+The code is under the [MIT license](LICENSE). The artwork (the shapes in `front` and `back`) is under
+[CC BY-SA 4.0](LICENSE-ARTWORK.md), because the 3D body it is drawn from is. You may use it in free and paid apps. Put this line where your
+app keeps its credits (it is exported as `CREDIT`):
+
+> Muscle map: Humanome (humanome.co), from Z-Anatomy and BodyParts3D, CC BY-SA 4.0
+
+Your app and its code stay yours. If you redraw the artwork and pass it on, the new artwork stays under the same license.
+
+Questions, or a muscle you miss: open an issue, or write to hello@humanome.co.

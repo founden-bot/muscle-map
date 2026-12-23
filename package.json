@@ -1,0 +1,31 @@
+{
+  "name": "muscle-map",
+  "version": "1.0.0",
+  "description": "Accurate muscle map for fitness and health apps: front and back of a real 3D body as SVG, every muscle its own shape. React, React Native (Expo) and plain HTML.",
+  "keywords": ["muscle", "muscles", "muscle map", "body", "body map", "body highlighter", "muscle highlighter", "anatomy", "fitness", "workout", "exercise", "heatmap", "physiotherapy", "svg", "react", "react-native", "expo", "web-component"],
+  "homepage": "https://humanome.co/muscle-map",
+  "license": "(MIT AND CC-BY-SA-4.0)",
+  "author": "Humanome (https://humanome.co)",
+  "repository": { "type": "git", "url": "git+https://github.com/founden-bot/muscle-map.git" },
+  "type": "module",
+  "sideEffects": ["./dist/element.js", "./dist/element.cjs", "./dist/muscle-map.min.js"],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/muscle-map.min.js",
+  "jsdelivr": "./dist/muscle-map.min.js",
+  "react-native": "./dist/index.js",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+    "./react": { "types": "./dist/react.d.ts", "import": "./dist/react.js", "require": "./dist/react.cjs" },
+    "./react-native": { "types": "./dist/native.d.ts", "import": "./dist/native.js", "require": "./dist/native.cjs" },
+    "./element": { "types": "./dist/element.d.ts", "import": "./dist/element.js", "require": "./dist/element.cjs" },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": { "*": { "react": ["./dist/react.d.ts"], "react-native": ["./dist/native.d.ts"], "element": ["./dist/element.d.ts"] } },
+  "files": ["dist", "react", "react-native", "element", "README.md", "LICENSE", "LICENSE-ARTWORK.md"],
+  "scripts": { "build": "node build.mjs", "test": "node --test test/", "prepublishOnly": "npm run build && npm test" },
+  "peerDependencies": { "react": ">=17", "react-native-svg": ">=12" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "react-native-svg": { "optional": true } },
+  "devDependencies": { "@types/react": "^19.0.0", "esbuild": "^0.25.0", "typescript": "^5.6.0" }
+}
