@@ -50,7 +50,7 @@ import { MuscleMap } from "muscle-map/react-native";
 <MuscleMap map={front} width={220} highlight={{ quads: 1, calves: 0.4 }} onSelect={(muscle) => open(muscle.id)} />
 ```
 
-[Run it in Expo Snack](https://snack.expo.dev/?name=Muscle%20map&platform=web&dependencies=muscle-map%2Freact-native%2Cmuscle-map%2Creact-native-svg%4015.15.3&sourceUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fmuscle-map%2Fmain%2Fexample%2FApp.js), or read [the example](https://github.com/founden-bot/muscle-map/blob/main/example/App.js).
+[Run it in Expo Snack](https://snack.expo.dev/?name=Muscle%20map&platform=web&dependencies=muscle-map%2Freact-native%401.1.0%2Cmuscle-map%2Fexercises%401.1.0%2Cmuscle-map%401.1.0%2Creact-native-svg%4015.15.3&sourceUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fmuscle-map%2Fmain%2Fexample%2FApp.js), or read [the example](https://github.com/founden-bot/muscle-map/blob/main/example/App.js).
 
 ## SwiftUI
 
@@ -203,8 +203,8 @@ const half = back.regions.map(({ id, d }) => (
 ![Realistic muscle maps with the working muscles in red](https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/muscle-map.jpg)
 
 [The muscle map kit](https://humanome.co/muscle-map#kit) adds what lies beyond the flat map, under the same names: realistic shading, the
-deep muscles (rotator cuff, hip flexors, deep core), areas of the skin for a pain chart, the body in 3D for three.js, a SwiftUI view, and
-SVG files for Figma, Flutter and Android. One payment for all the apps you make.
+deep muscles (rotator cuff, hip flexors, deep core), areas of the skin for a pain chart, the body in 3D for three.js, and SVG files for
+Figma, Flutter and Android. It works with the npm package and the Swift package. One payment for all the apps you make.
 
 ```jsx
 <MuscleMap map={front} highlight={worked} relief="/relief/front-muscles.png" />

@@ -5,6 +5,9 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: swift-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: macos-latest
@@ -13,14 +16,10 @@ jobs:
       - run: swift --version && swift test
         env:
           PICTURE: /tmp/muscle-map.png
+      - name: Build for iPhone, Apple Watch and Apple TV
+        run: |
+          for platform in iOS watchOS tvOS; do
+            echo "== $platform"
+            xcodebuild build -scheme muscle-map -destination "generic/platform=$platform" CODE_SIGNING_ALLOWED=NO -quiet
+          done
       - run: sips -s format jpeg -s formatOptions 45 -Z 560 /tmp/muscle-map.png --out /tmp/small.jpg && echo "JPG $(base64 -i /tmp/small.jpg | tr -d '\n') END"
-  build:
-    runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: [iOS, watchOS, tvOS]
-    steps:
-      - uses: actions/checkout@v7
-      - run: xcodebuild -list
-      - run: xcodebuild build -scheme MuscleMapUI -destination "generic/platform=${{ matrix.platform }}" CODE_SIGNING_ALLOWED=NO -quiet
