@@ -1,8 +1,8 @@
 {
   "name": "muscle-map",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Accurate muscle map for fitness and health apps: front and back of a real 3D body as SVG, every muscle its own shape, and the muscles worked in hundreds of exercises. React, React Native (Expo) and plain HTML.",
-  "keywords": ["muscle", "muscles", "muscle map", "body", "body map", "body highlighter", "muscle highlighter", "anatomy", "fitness", "workout", "exercise", "exercises", "exercise database", "heatmap", "physiotherapy", "svg", "react", "react-native", "expo", "web-component"],
+  "keywords": ["muscle", "muscles", "muscle-map", "muscle map", "body", "body map", "body-map", "body-highlighter", "body highlighter", "muscle highlighter", "anatomy", "fitness", "workout", "exercise", "exercises", "exercise database", "heatmap", "physiotherapy", "svg", "react", "react-native", "expo", "web-component"],
   "homepage": "https://humanome.co/muscle-map",
   "license": "(MIT AND CC-BY-SA-4.0)",
   "author": "Humanome (https://humanome.co)",
@@ -24,7 +24,7 @@
     "./package.json": "./package.json"
   },
   "typesVersions": { "*": { "react": ["./dist/react.d.ts"], "react-native": ["./dist/native.d.ts"], "element": ["./dist/element.d.ts"], "exercises": ["./dist/exercises.d.ts"] } },
-  "files": ["dist", "react", "react-native", "element", "exercises", "README.md", "LICENSE", "LICENSE-ARTWORK.md"],
+  "files": ["dist", "react", "react-native", "element", "exercises", "README.md", "LICENSE", "ARTWORK.md"],
   "scripts": { "build": "node build.mjs", "test": "node --test test/map.test.mjs", "prepublishOnly": "npm run build && npm test" },
   "peerDependencies": { "react": ">=17", "react-native-svg": ">=12" },
   "peerDependenciesMeta": { "react": { "optional": true }, "react-native-svg": { "optional": true } },

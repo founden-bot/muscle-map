@@ -221,7 +221,7 @@ No code needed? [Every exercise as a ready picture](https://humanome.co/muscle-m
 ## License
 
 The code is under the [MIT license](LICENSE). The artwork (the shapes in `front` and `back`) is under
-[CC BY-SA 4.0](LICENSE-ARTWORK.md), because the 3D body it is drawn from is. You may use it in free and paid apps. Put this line where your
+[CC BY-SA 4.0](ARTWORK.md), because the 3D body it is drawn from is. You may use it in free and paid apps. Put this line where your
 app keeps its credits (it is exported as `CREDIT`):
 
 > Muscle map: Humanome (humanome.co), from Z-Anatomy and BodyParts3D, CC BY-SA 4.0
