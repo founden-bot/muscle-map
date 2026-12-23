@@ -1,7 +1,7 @@
 # muscle-map
 
 An accurate muscle map for fitness and health apps: the front and back of a real 3D human body as SVG, with every muscle its own shape.
-For React, React Native (Expo), plain HTML, or an SVG string on your server.
+For React, React Native (Expo), SwiftUI, plain HTML, or an SVG string on your server.
 
 ![Muscle maps of a bench press and a deadlift, front and back](https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/flat.jpg)
 
@@ -50,7 +50,35 @@ import { MuscleMap } from "muscle-map/react-native";
 <MuscleMap map={front} width={220} highlight={{ quads: 1, calves: 0.4 }} onSelect={(muscle) => open(muscle.id)} />
 ```
 
-[Run it in Expo Snack](https://snack.expo.dev/?name=Muscle%20map&platform=web&dependencies=muscle-map%2Freact-native%2Cmuscle-map%2Creact-native-svg%4015.15.3&sourceUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fmuscle-map%2Fmain%2Fexample%2FApp.js), or read [the example](https://github.com/founden-bot/muscle-map/blob/main/example/App.js).
+[Run it in Expo Snack](https://snack.expo.dev/?name=Muscle%20map&platform=web&dependencies=muscle-map%2Freact-native%401.1.0%2Cmuscle-map%2Fexercises%401.1.0%2Cmuscle-map%401.1.0%2Creact-native-svg%4015.15.3&sourceUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fmuscle-map%2Fmain%2Fexample%2FApp.js), or read [the example](https://github.com/founden-bot/muscle-map/blob/main/example/App.js).
+
+## SwiftUI
+
+In Xcode, choose File, Add Package Dependencies, and paste `https://github.com/founden-bot/muscle-map`. In a `Package.swift`:
+
+```swift
+.package(url: "https://github.com/founden-bot/muscle-map", from: "1.2.0")   // product: MuscleMapUI
+```
+
+```swift
+import MuscleMapUI
+
+MuscleMap(.front, highlight: ["quads": 1, "calves": 0.4]) { muscle in
+    print(muscle.name, muscle.side)
+}
+.frame(width: 220)
+
+// Sets a week, one side, a color of its own, your own scale.
+MuscleMap(.back, highlight: ["lats": 12, "calves": .left(6), "glutes": .color(.purple)], max: 20, colors: [.mint, .teal])
+
+// Exercises and whole workouts.
+MuscleMap(.front, highlight: Exercises.named("Side Lateral Raise")!.muscles)
+MuscleMap(.back, highlight: Exercises.workout([("Barbell_Deadlift", 5), ("Pullups", 4)]))
+Exercises.search("incline press")
+```
+
+iOS 15, macOS 12, watchOS 8 and tvOS 15 or later, also in widgets. Every muscle takes its own taps and is a button for VoiceOver, and a list the
+map sits in still scrolls. In UIKit, put it in a `UIHostingController`. For a picture, hand it to `ImageRenderer` (iOS 16).
 
 ## Exercises
 
@@ -175,12 +203,14 @@ const half = back.regions.map(({ id, d }) => (
 ![Realistic muscle maps with the working muscles in red](https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/muscle-map.jpg)
 
 [The muscle map kit](https://humanome.co/muscle-map#kit) adds what lies beyond the flat map, under the same names: realistic shading, the
-deep muscles (rotator cuff, hip flexors, deep core), areas of the skin for a pain chart, the body in 3D for three.js, a SwiftUI view, and
-SVG files for Figma, Flutter and Android. One payment for all the apps you make.
+deep muscles (rotator cuff, hip flexors, deep core), areas of the skin for a pain chart, the body in 3D for three.js, and SVG files for
+Figma, Flutter and Android. It works with the npm package and the Swift package. One payment for all the apps you make.
 
 ```jsx
 <MuscleMap map={front} highlight={worked} relief="/relief/front-muscles.png" />
 ```
+
+No code needed? [Every exercise as a ready picture](https://humanome.co/muscle-map#pictures), realistic PNG and SVG, for training plans and courses.
 
 ## Good to know
 

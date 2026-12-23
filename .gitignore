@@ -5,3 +5,6 @@ node_modules
 /element/
 /exercises/
 *.tgz
+.build
+.swiftpm
+.build-cache

@@ -18,8 +18,8 @@ export const readRows = (rows: readonly ExerciseRow[]): ListedExercise[] =>
 /** Two spellings of one thing: "Pull-Ups", "pullup" and "pull up" are the same word. */
 const words = (s: string) => s.toLowerCase().replace(/[’']/g, "").replace(/\b(pull|push|sit|chin|step|press|get|kick)[\s-]*(up|down|back)s?\b/g, "$1$2").replace(/\bdb\b/g, "dumbbell").replace(/\bbb\b/g, "barbell").replace(/\bkb\b/g, "kettlebell").replace(/\brdl\b/g, "romanian deadlift").split(/[^a-z0-9]+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/(?<=[^s])s$/, "") : w));
 
-/** What people call an exercise that the list has under another name. */
-const ALSO: readonly (readonly [string, string])[] = [
+/** What people call an exercise that the list has under another name. The Swift package reads the same pairs. */
+export const ALSO: readonly (readonly [string, string])[] = [
   ["overhead press", "shoulder press"], ["overhead press", "military press"], ["ohp", "shoulder press"], ["pec deck", "butterfly"], ["back squat", "barbell squat"], ["bulgarian split squat", "split squat"],
   ["hamstring curl", "leg curl"], ["chest fly", "flyes"], ["pec fly", "flyes"], ["skull crusher", "skullcrusher"], ["skull crusher", "lying triceps"], ["hip abduction", "thigh abductor"], ["hip adduction", "thigh adductor"],
   ["tricep dip", "dips triceps"], ["farmer carry", "farmers walk"], ["ab wheel", "ab roller"], ["nordic curl", "floor glute ham raise"], ["t bar row", "lying t bar row"], ["hip bridge", "glute bridge"], ["back extension", "hyperextensions"],

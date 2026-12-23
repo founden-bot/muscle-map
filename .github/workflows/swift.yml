@@ -1,0 +1,22 @@
+name: Swift
+on:
+  push:
+    paths: ["Package.swift", "swift/**", ".github/workflows/swift.yml"]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: swift-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift --version && swift test
+      - name: Build for iPhone, Apple Watch and Apple TV
+        run: |
+          for platform in iOS watchOS tvOS; do
+            echo "== $platform"
+            xcodebuild build -scheme muscle-map -destination "generic/platform=$platform" CODE_SIGNING_ALLOWED=NO -quiet
+          done
