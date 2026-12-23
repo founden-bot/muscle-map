@@ -3,4 +3,5 @@ node_modules
 /react/
 /react-native/
 /element/
+/exercises/
 *.tgz

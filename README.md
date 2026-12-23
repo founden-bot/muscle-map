@@ -8,6 +8,7 @@ For React, React Native (Expo), plain HTML, or an SVG string on your server.
 - **Real anatomy.** Every shape is the outline of that muscle on the 3D body of the Z-Anatomy atlas. Nothing is drawn by hand.
 - **Fifty muscles by name**, from `rear-deltoid` to `soleus`, in 24 groups such as `chest`, `quadriceps` and `calves`.
 - **Knows the names your data uses**: `quads`, `lats`, `middle back`, `Pectoralis major`, `gluteal`.
+- **Knows the exercises**: 897 of them with the muscles each one works, ready to draw.
 - **Any strength, any color, left and right apart.** Give it sets a week, a percentage or your own colors.
 - **Every muscle can be pressed**, with the mouse, a finger or the keyboard.
 - **No dependencies**, no fonts, no pictures to host. TypeScript types included.
@@ -51,6 +52,27 @@ import { MuscleMap } from "muscle-map/react-native";
 
 [Run it in Expo Snack](https://snack.expo.dev/?name=Muscle%20map&platform=web&dependencies=muscle-map%2Freact-native%2Cmuscle-map%2Creact-native-svg%4015.15.3&sourceUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fmuscle-map%2Fmain%2Fexample%2FApp.js), or read [the example](https://github.com/founden-bot/muscle-map/blob/main/example/App.js).
 
+## Exercises
+
+897 exercises with the muscles they work: 1 does the main work, 0.6 helps, 0.3 works lightly. A lateral raise colors the side deltoid, not
+the whole shoulder; an incline press the upper chest.
+
+```jsx
+import { exercise, findExercises, workout } from "muscle-map/exercises";
+
+<MuscleMap map={front} highlight={exercise("Side Lateral Raise").muscles} />
+
+findExercises("incline press"); // [{ id, name, category, equipment, muscles }, ...]
+
+// A whole session on one scale: exercise and sets.
+<MuscleMap map={back} highlight={workout([["Barbell_Deadlift", 5], ["Pullups", 4], ["Face_Pull", 3]])} />
+```
+
+The ids and names are those of [free-exercise-db](https://github.com/yuhonas/free-exercise-db), so its pictures and instructions fit. Its 17
+broad muscle groups are not used: every exercise was graded again for this map from its instructions, with the help of AI, and compared with
+the original. It is general teaching, and grip, stance and range shift it: copy an entry and change it where you know better, or
+[tell us](https://github.com/founden-bot/muscle-map/issues). The list is an import of its own (about 20 kB gzipped), so a map without it stays small.
+
 ## HTML
 
 ```html
@@ -72,6 +94,15 @@ For a server, an email picture or a PDF:
 import { back, muscleMapSvg } from "muscle-map";
 
 const svg = muscleMapSvg(back, { highlight: { hamstrings: 1, glutes: 0.8 }, width: 400 });
+```
+
+## A picture from an address
+
+For Notion, a spreadsheet, a no-code app or an email, a web address gives the finished picture, with the credit under it:
+
+```
+https://humanome.co/muscle-map/picture/Barbell_Squat.png
+https://humanome.co/muscle-map/picture/chest,triceps:0.6,front-deltoid:0.6.png?view=front&color=blue&width=600
 ```
 
 ## Coloring
@@ -131,7 +162,7 @@ SVG files for Figma, Flutter and Android. One payment for all the apps you make.
 
 - It is one adult male body. There is no female version.
 - Two flat tendons, over the abs and over the lower back, are left out so that the muscles under them can be seen.
-- Which muscles an exercise works is for your app to say. This package draws them.
+- The exercise list is information for training, not medical advice.
 
 ## License
 
