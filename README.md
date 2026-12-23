@@ -146,6 +146,30 @@ const data = [{ slug: "chest", intensity: 1, side: "left" }, { slug: "biceps", i
 <MuscleMap map={front} highlight={fromBodyHighlighter(data)} />
 ```
 
+## Draw it yourself
+
+![Muscles that were not trained lately, outlined in yellow](https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/neglected.png)
+
+For an outline, a pattern, a gradient or your own way of pressing, take the shapes. `regions` is one half of the body; the other half is its
+mirror image.
+
+```jsx
+import { back, find, mirror } from "muscle-map";
+import Svg, { G, Path } from "react-native-svg"; // or plain <svg>, <g> and <path>
+
+const neglected = new Set(["hamstrings", "calves"].flatMap(find));
+const half = back.regions.map(({ id, d }) => (
+  <Path key={id} d={d} fill="#5b5b63" stroke={neglected.has(id) ? "#ffc24b" : "#111113"} strokeWidth={neglected.has(id) ? 4 : 1.5}
+    strokeDasharray={neglected.has(id) ? "9 9" : undefined} />
+));
+
+<Svg width={200} height={500} viewBox={`0 0 ${back.width} ${back.height}`}>
+  <Path d={back.outline} fill="#17171a" />
+  <G>{half}</G>
+  <G transform={mirror(back)}>{half}</G>
+</Svg>
+```
+
 ## The kit: realistic, deep, 3D
 
 ![Realistic muscle maps with the working muscles in red](https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/muscle-map.jpg)
