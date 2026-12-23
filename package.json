@@ -1,6 +1,6 @@
 {
   "name": "muscle-map",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Accurate muscle map for fitness and health apps: front and back of a real 3D body as SVG, every muscle its own shape. React, React Native (Expo) and plain HTML.",
   "keywords": ["muscle", "muscles", "muscle map", "body", "body map", "body highlighter", "muscle highlighter", "anatomy", "fitness", "workout", "exercise", "heatmap", "physiotherapy", "svg", "react", "react-native", "expo", "web-component"],
   "homepage": "https://humanome.co/muscle-map",

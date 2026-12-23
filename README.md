@@ -49,6 +49,8 @@ import { MuscleMap } from "muscle-map/react-native";
 <MuscleMap map={front} width={220} highlight={{ quads: 1, calves: 0.4 }} onSelect={(muscle) => open(muscle.id)} />
 ```
 
+[Run it in Expo Snack](https://snack.expo.dev/?name=Muscle%20map&platform=web&dependencies=muscle-map%2Freact-native%2Cmuscle-map%2Creact-native-svg%4015.15.3&sourceUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fmuscle-map%2Fmain%2Fexample%2FApp.js), or read [the example](https://github.com/founden-bot/muscle-map/blob/main/example/App.js).
+
 ## HTML
 
 ```html
