@@ -13,7 +13,7 @@ jobs:
       - run: swift --version && swift test
         env:
           PICTURE: /tmp/muscle-map.png
-      - run: sips -Z 700 /tmp/muscle-map.png --out /tmp/small.png && echo "PNG $(base64 -i /tmp/small.png | tr -d '\n')"
+      - run: sips -s format jpeg -s formatOptions 45 -Z 560 /tmp/muscle-map.png --out /tmp/small.jpg && echo "JPG $(base64 -i /tmp/small.jpg | tr -d '\n') END"
   build:
     runs-on: macos-latest
     strategy:
