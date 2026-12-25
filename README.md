@@ -212,6 +212,11 @@ Figma, Flutter and Android. It works with the npm package and the Swift package.
 
 No code needed? [Every exercise as a ready picture](https://humanome.co/muscle-map#pictures), realistic PNG and SVG, for training plans and courses.
 
+## A body to turn, press and mark
+
+For a whole body in 3D there is [human-body-3d](https://www.npmjs.com/package/human-body-3d): 1,838 named muscles, bones, organs, vessels and nerves to
+show and press, and a pain map people mark themselves. React, React Native, an HTML tag and plain JavaScript, free with our name on it.
+
 ## Good to know
 
 - It is one adult male body. There is no female version.
