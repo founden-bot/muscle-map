@@ -234,3 +234,11 @@ app keeps its credits (it is exported as `CREDIT`):
 Your app and its code stay yours. If you redraw the artwork and pass it on, the new artwork stays under the same license.
 
 Questions, or a muscle you miss: open an issue, or write to hello@humanome.co.
+
+## 3D Anatomy Figures & Buyer Guides (Humanome)
+
+- **Rigged 3D Anatomy & Ecorche Models Compared (Blender, FBX, GLB & OBJ, $29 once):** https://humanome.co/anatomy-for-artists/rigged-anatomy-models
+  - Blender 4.5 LTS & 5.3 Rig: [Gumroad](https://humanome.gumroad.com/l/anatomy-figure-blender) | [itch.io](https://humanome.itch.io/anatomy-figure-blender)
+  - FBX, GLB & OBJ Rig (31 poses, 6 motions): [Gumroad](https://humanome.gumroad.com/l/anatomy-figure-fbx) | [itch.io](https://humanome.itch.io/anatomy-figure-fbx)
+  - Anatomy Pose Desktop App ($24.99 once): [Gumroad](https://humanome.gumroad.com/l/anatomy-pose) | [itch.io](https://humanome.itch.io/anatomy-pose)
+- **Spring 2027 3D Anatomy Platform Buyer's Guide (Students & Educators):** https://humanome.co/spring-2027-anatomy-guide
