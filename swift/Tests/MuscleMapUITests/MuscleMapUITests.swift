@@ -5,6 +5,25 @@ import XCTest
 
 /// answers.json holds what the npm package answers (swift/answers.mjs writes it). Both packages must say the same.
 final class MuscleMapUITests: XCTestCase {
+    func testWorkoutBreakdown() throws {
+        let session = Exercises.workoutBreakdown([("Seated_Cable_Rows", 3), ("Face Pull", 2), ("missing", 1), ("Pullups", .infinity)])
+        let row = try XCTUnwrap(session.muscles.first { $0.id == "rhomboids" })
+        XCTAssertEqual(session.totalSets, 5)
+        XCTAssertEqual(row.main, 3)
+        XCTAssertEqual(row.assisting, 2)
+        XCTAssertEqual(row.light, 0)
+        XCTAssertEqual(row.points, 4.2)
+        XCTAssertEqual(row.contributions.map { $0.points }, [3, 1.2])
+        XCTAssertEqual(session.highlight["rhomboids"]?.amount, 0.84)
+        XCTAssertEqual(session.skipped, ["missing", "Pullups"])
+        XCTAssertTrue(Exercises.workoutBreakdown([]).highlight.isEmpty)
+        for lift in Exercises.all {
+            let single = Exercises.workoutBreakdown([(lift.id, 3)])
+            XCTAssertTrue(single.skipped.isEmpty)
+            XCTAssertTrue(single.muscles.allSatisfy { $0.contributions.count == 1 && $0.main + $0.assisting + $0.light == 3 })
+        }
+    }
+
     struct Answers: Decodable {
         struct Find: Decodable { let name: String, ids: [String] }
         struct Search: Decodable { let text: String, ids: [String] }

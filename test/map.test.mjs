@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { back, colorAt, find, front, fromBodyHighlighter, groups, muscleMapSvg, paint } from "../dist/index.js";
-import { exercise, exercises, findExercises, workout } from "../dist/exercises.js";
+import { exercise, exercises, findExercises, workout, workoutBreakdown } from "../dist/exercises.js";
 
 const fills = (map, highlight, more) => Object.fromEntries(paint(map, { highlight, ...more }).map((s) => [`${s.id}.${s.side}`, s.fill]));
 
@@ -52,4 +52,25 @@ test("an exercise is found by words in any order and any spelling", () => {
 test("a workout adds up its sets on one scale", () => {
   const w = workout([["Barbell_Squat", 5], ["Leg_Press", 3], ["no such exercise", 9]]);
   assert.equal(Math.max(...Object.values(w)), 1); assert.ok(w["vastus-lateralis"] >= 0.99); assert.ok((w["biceps-long-head"] ?? 0) === 0); assert.deepEqual(workout([]), {});
+});
+
+test("the heatmap explains its colors and reports skipped rows", () => {
+  const done = [["Seated_Cable_Rows", 3], ["Face Pull", 2], ["no such lift", 4], ["Pushups", Infinity]];
+  const result = workoutBreakdown(done);
+  assert.equal(result.totalSets, 5);
+  assert.deepEqual(result.skipped, ["no such lift", "Pushups"]);
+  assert.deepEqual(workout(done), result.highlight);
+  const target = result.muscles.find(m => m.id === "rhomboids");
+  assert.deepEqual([target.main, target.assisting, target.light, target.points], [3, 2, 0, 4.2]);
+  assert.deepEqual(target.contributions.map(e => e.points), [3, 1.2]);
+  assert.equal(result.highlight.rhomboids, 0.84);
+  assert.deepEqual(workoutBreakdown([]), { totalSets: 0, muscles: [], highlight: {}, skipped: [] });
+});
+test("no double counting within a set, including overlapping groups", () => {
+  for (const e of exercises) {
+    const r = workoutBreakdown([[e.id, 2]]);
+    assert.ok(r.muscles.length > 0, e.id);
+    assert.ok(!r.muscles.some(row => row.id === "chest" || row.id === "lower-back"), e.id);
+    assert.ok(r.muscles.every(m => m.contributions.length === 1 && m.main + m.assisting + m.light === 2), e.id);
+  }
 });

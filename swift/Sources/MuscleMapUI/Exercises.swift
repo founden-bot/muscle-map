@@ -14,6 +14,31 @@ public struct Exercise: Identifiable, Sendable {
     let words: [String]
 }
 
+/// The score of a muscle is a drawing weight. Each lift contributes once per muscle.
+public struct MuscleWork: Identifiable, Sendable {
+    public struct Contribution: Sendable {
+        public let id: String
+        public let name: String
+        public let sets: Double
+        public let level: Double
+        public var points: Double { sets * (level * 10) / 10 }
+    }
+
+    public let id: String
+    public fileprivate(set) var main = 0.0
+    public fileprivate(set) var assisting = 0.0
+    public fileprivate(set) var light = 0.0
+    public fileprivate(set) var contributions: [Contribution] = []
+    public var points: Double { (main * 10 + assisting * 6 + light * 3) / 10 }
+}
+
+public struct WorkoutBreakdown: Sendable {
+    public let totalSets: Double
+    public let muscles: [MuscleWork]
+    public let highlight: MuscleHighlight
+    public let skipped: [String]
+}
+
 /// The exercises, by name.
 public enum Exercises {
     public static let all: [Exercise] = Bundle.muscleMap.decoded("muscle-map-exercises", as: File.self).rows.map(\.exercise)
@@ -33,18 +58,38 @@ public enum Exercises {
     /// The muscles of a whole workout on one scale: each set counts for a muscle as much as the exercise works it, and the hardest worked
     /// muscle gets 1. `workout([("Barbell_Squat", 5), ("Leg_Press", 3)])` is the `highlight` of that session.
     public static func workout(_ done: [(exercise: String, sets: Double)]) -> MuscleHighlight {
-        var sum: [String: Double] = [:]
-        for (name, sets) in done where sets > 0 {
-            guard let e = named(name) else { continue }
+        workoutBreakdown(done).highlight
+    }
+
+    /// The colors, their contributing lifts, and the inputs that could not be counted.
+    public static func workoutBreakdown(_ done: [(exercise: String, sets: Double)]) -> WorkoutBreakdown {
+        var rows: [String: MuscleWork] = [:]
+        var total = 0.0
+        var skipped: [String] = []
+        for (name, sets) in done {
+            guard sets.isFinite, sets > 0, let e = named(name) else {
+                skipped.append(name)
+                continue
+            }
+            total += sets
             // As on the map: a muscle named by itself has its own level, whatever the group it is in; in two groups the stronger one holds.
             var here: [String: Double] = [:]
             let own = e.muscles.map { (ids: MuscleNames.find($0.key), level: $0.value.amount ?? 0) }
             for m in own where m.ids.count > 1 { for id in m.ids { here[id] = max(here[id] ?? 0, m.level) } }
             for m in own where m.ids.count == 1 { here[m.ids[0]] = m.level }
-            for (id, level) in here { sum[id, default: 0] += level * sets }
+            for (id, level) in here {
+                if rows[id] == nil { rows[id] = MuscleWork(id: id) }
+                if level == 1 { rows[id]?.main += sets }
+                else if level == 0.6 { rows[id]?.assisting += sets }
+                else { rows[id]?.light += sets }
+                rows[id]?.contributions.append(.init(id: e.id, name: e.name, sets: sets, level: level))
+            }
         }
-        guard let top = sum.values.max(), top > 0 else { return [:] }
-        return sum.mapValues { MuscleLevel(($0 / top * 100).rounded() / 100) }
+        // Preserve the skin-area colors in highlight without listing a group as another muscle.
+        let muscles = rows.values.filter { MuscleNames.groups[$0.id]?.contains($0.id) ?? true }.sorted { $0.points == $1.points ? $0.id < $1.id : $0.points > $1.points }
+        let top = rows.values.map { $0.points }.max() ?? 1
+        let highlight = rows.mapValues { MuscleLevel(($0.points / top * 100).rounded() / 100) }
+        return WorkoutBreakdown(totalSets: total, muscles: muscles, highlight: highlight, skipped: skipped)
     }
 
     private struct File: Decodable {

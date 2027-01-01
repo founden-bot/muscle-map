@@ -13,6 +13,8 @@ For React, React Native (Expo), SwiftUI, plain HTML, or an SVG string on your se
 - **Every muscle can be pressed**, with the mouse, a finger or the keyboard.
 - **No dependencies**, no fonts, no pictures to host. TypeScript types included.
 
+[Build a workout heatmap](https://humanome.co/muscle-map/workout?utm_source=muscle-map&utm_medium=readme&utm_campaign=workout) from your own set counts. Tap a muscle to see which lifts contributed and copy the code.
+
 [Try it in the browser](https://humanome.co/muscle-map): press muscles and copy the code that draws them.
 
 ## Install
@@ -57,7 +59,7 @@ import { MuscleMap } from "muscle-map/react-native";
 In Xcode, choose File, Add Package Dependencies, and paste `https://github.com/founden-bot/muscle-map`. In a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/founden-bot/muscle-map", from: "1.2.0")   // product: MuscleMapUI
+.package(url: "https://github.com/founden-bot/muscle-map", from: "1.3.0")   // product: MuscleMapUI
 ```
 
 ```swift
@@ -75,6 +77,11 @@ MuscleMap(.back, highlight: ["lats": 12, "calves": .left(6), "glutes": .color(.p
 MuscleMap(.front, highlight: Exercises.named("Side Lateral Raise")!.muscles)
 MuscleMap(.back, highlight: Exercises.workout([("Barbell_Deadlift", 5), ("Pullups", 4)]))
 Exercises.search("incline press")
+
+let result = Exercises.workoutBreakdown([("Seated_Cable_Rows", 3), ("Face Pull", 2)])
+MuscleMap(.back, highlight: result.highlight) { muscle in
+    print(result.muscles.first { $0.id == muscle.id }?.contributions ?? [])
+}
 ```
 
 iOS 15, macOS 12, watchOS 8 and tvOS 15 or later, also in widgets. Every muscle takes its own taps and is a button for VoiceOver, and a list the
@@ -100,6 +107,26 @@ The ids and names are those of [free-exercise-db](https://github.com/yuhonas/fre
 broad muscle groups are not used: every exercise was graded again for this map from its instructions, with the help of AI, and compared with
 the original. It is general teaching, and grip, stance and range shift it: copy an entry and change it where you know better, or
 [tell us](https://github.com/founden-bot/muscle-map/issues). The list is an import of its own (about 20 kB gzipped), so a map without it stays small.
+
+## Explain a workout heatmap
+
+Use `workoutBreakdown` to show the sets behind each color. The `highlight` field is the same one you get from `workout`.
+
+```js
+import { workoutBreakdown } from "muscle-map/exercises";
+
+const result = workoutBreakdown([["Seated_Cable_Rows", 3], ["Face_Pull", 2]]);
+const row = result.muscles.find(m => m.id === "rhomboids");
+console.log(row.main, row.assisting, row.points); // 3, 2, 4.2
+console.log(row.contributions); // Exercise, set count, weight and points for each lift
+```
+
+Each set adds 1 point for a main muscle, 0.6 for an assisting muscle or 0.3 for light work. Here the rows add 3 points and the face pulls add 1.2.
+Each color is measured against the highest score across both layers. The scores are drawing weights and exclude effort, reps and load.
+`result.totalSets` counts each accepted set once. Check `result.skipped` for exercise names the library could not resolve and non-positive or non-finite set counts.
+
+[Run the Node.js example](https://github.com/founden-bot/muscle-map/blob/main/examples/workout.mjs) to produce front and back SVGs and a JSON breakdown.
+[Try your own lifts](https://humanome.co/muscle-map/workout?utm_source=muscle-map&utm_medium=readme&utm_campaign=workout#sets=Seated_Cable_Rows:3,Face_Pull:2) and switch to Deep to see the rhomboids.
 
 ## HTML
 
@@ -198,7 +225,10 @@ const half = back.regions.map(({ id, d }) => (
 </Svg>
 ```
 
-## The kit: realistic, deep, 3D
+## The kit for offline workouts, realistic shading and 3D
+
+The $79 kit includes a self-contained web component. Pass the same exercise pairs to `<workout-muscles>` and listen for `muscle-select` to get the score and contributing lifts. The kit also includes an editable HTML page you can send to a client. Both run offline.
+[Preview the interactive layers on your workout](https://humanome.co/muscle-map/workout?utm_source=muscle-map&utm_medium=readme&utm_campaign=workout#workout-kit).
 
 ![Realistic muscle maps with the working muscles in red](https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/muscle-map.jpg)
 
@@ -234,11 +264,3 @@ app keeps its credits (it is exported as `CREDIT`):
 Your app and its code stay yours. If you redraw the artwork and pass it on, the new artwork stays under the same license.
 
 Questions, or a muscle you miss: open an issue, or write to hello@humanome.co.
-
-## 3D Anatomy Figures & Buyer Guides (Humanome)
-
-- **Rigged 3D Anatomy & Ecorche Models Compared (Blender, FBX, GLB & OBJ, $29 once):** https://humanome.co/anatomy-for-artists/rigged-anatomy-models
-  - Blender 4.5 LTS & 5.3 Rig: [Gumroad](https://humanome.gumroad.com/l/anatomy-figure-blender) | [itch.io](https://humanome.itch.io/anatomy-figure-blender)
-  - FBX, GLB & OBJ Rig (31 poses, 6 motions): [Gumroad](https://humanome.gumroad.com/l/anatomy-figure-fbx) | [itch.io](https://humanome.itch.io/anatomy-figure-fbx)
-  - Anatomy Pose Desktop App ($24.99 once): [Gumroad](https://humanome.gumroad.com/l/anatomy-pose) | [itch.io](https://humanome.itch.io/anatomy-pose)
-- **Spring 2027 3D Anatomy Platform Buyer's Guide (Students & Educators):** https://humanome.co/spring-2027-anatomy-guide
